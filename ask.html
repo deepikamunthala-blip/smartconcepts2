@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ask AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header><h1>Ask AI 🤖</h1></header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="ask.html">Ask AI</a>
+<a href="planner.html">Planner</a>
+<a href="notes.html">Notes</a>
+<a href="laws.html">Laws</a>
+<a href="interview.html">Interview</a>
+</nav>
+
+<div class="card">
+
+<input type="text" id="question" placeholder="Ask anything...">
+<button onclick="askAI()">Ask</button>
+
+<div id="answer"></div>
+
+</div>
+
+<script>
+function askAI(){
+
+let q=document.getElementById("question").value.toLowerCase();
+let ans="";
+
+if(q.includes("html")) ans="HTML structures web pages.";
+else if(q.includes("css")) ans="CSS styles web pages.";
+else if(q.includes("javascript")||q.includes("js")) ans="JavaScript makes websites interactive.";
+else if(q.includes("python")) ans="Python is used in AI, data science, and web development.";
+else if(q.includes("ai")) ans="Artificial Intelligence allows machines to learn and make decisions.";
+else if(q.includes("java")) ans="Java is widely used for enterprise and Android apps.";
+else ans="Great question! Keep exploring technology 🚀";
+
+document.getElementById("answer").innerText=ans;
+
+}
+</script>
+
+</body>
+</html>

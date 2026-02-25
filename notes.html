@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Notes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header><h1>Important Notes 📝</h1></header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="ask.html">Ask AI</a>
+<a href="planner.html">Planner</a>
+<a href="notes.html">Notes</a>
+<a href="laws.html">Laws</a>
+<a href="interview.html">Interview</a>
+</nav>
+
+<div class="card">
+
+<textarea id="notes" rows="10" placeholder="Write notes..."></textarea>
+<br>
+<button onclick="saveNotes()">Save</button>
+
+</div>
+
+<script>
+
+let saved=localStorage.getItem("notes");
+if(saved) document.getElementById("notes").value=saved;
+
+function saveNotes(){
+let text=document.getElementById("notes").value;
+localStorage.setItem("notes",text);
+alert("Notes saved!");
+}
+
+</script>
+
+</body>
+</html>

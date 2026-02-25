@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Quiz - Smart Concepts</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    text-align: center;
+}
+
+nav {
+    background: rgba(0,0,0,0.3);
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    margin: 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.container {
+    background: white;
+    color: black;
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.option {
+    display: block;
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 16px;
+}
+
+.option:hover {
+    background: #5a67d8;
+}
+
+#nextBtn {
+    margin-top: 20px;
+    padding: 12px 20px;
+    border: none;
+    background: #764ba2;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    display: none;
+}
+
+.answer-list {
+    text-align: left;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="ask.html">Ask AI</a>
+    <a href="planner.html">Planner</a>
+    <a href="notes.html">Notes</a>
+    <a href="laws.html">Laws</a>
+    <a href="interview.html">Interview</a>
+    <a href="quiz.html">Quiz</a>
+</nav>
+
+<div class="container" id="quizBox">
+
+<h2 id="question">Question</h2>
+
+<button class="option" onclick="selectAnswer(0)" id="opt0"></button>
+<button class="option" onclick="selectAnswer(1)" id="opt1"></button>
+<button class="option" onclick="selectAnswer(2)" id="opt2"></button>
+<button class="option" onclick="selectAnswer(3)" id="opt3"></button>
+
+<button id="nextBtn" onclick="nextQuestion()">Next</button>
+
+</div>
+
+<script>
+
+const quiz = [
+
+{
+q: "What does HTML stand for?",
+options: ["Hyper Text Markup Language", "High Tech Machine Learning", "Hyperlinks Text Management", "Home Tool Markup Language"],
+answer: 0
+},
+
+{
+q: "Which CSS property changes text color?",
+options: ["font-style", "color", "background", "text-align"],
+answer: 1
+},
+
+{
+q: "Java is a?",
+options: ["Programming Language", "Database", "Operating System", "Browser"],
+answer: 0
+},
+
+{
+q: "Who developed C language?",
+options: ["Dennis Ritchie", "James Gosling", "Guido van Rossum", "Bjarne Stroustrup"],
+answer: 0
+},
+
+{
+q: "Python is known for?",
+options: ["Complex syntax", "Easy readability", "Only web", "Only AI"],
+answer: 1
+},
+
+{
+q: "Stack follows which principle?",
+options: ["FIFO", "LIFO", "Random", "Binary"],
+answer: 1
+},
+
+{
+q: "Time complexity of Binary Search?",
+options: ["O(n)", "O(log n)", "O(n²)", "O(1)"],
+answer: 1
+},
+
+{
+q: "AI stands for?",
+options: ["Artificial Intelligence", "Automatic Input", "Advanced Internet", "Applied Interface"],
+answer: 0
+},
+
+{
+q: "Machine Learning is subset of?",
+options: ["AI", "Web", "Database", "Networking"],
+answer: 0
+}
+
+];
+
+let current = 0;
+let score = 0;
+let userAnswers = [];
+
+function loadQuestion() {
+
+document.getElementById("question").innerText = quiz[current].q;
+
+for (let i = 0; i < 4; i++) {
+document.getElementById("opt" + i).innerText = quiz[current].options[i];
+}
+
+}
+
+function selectAnswer(i) {
+
+userAnswers.push(i);
+
+if (i === quiz[current].answer) {
+score++;
+}
+
+nextQuestion();
+
+}
+
+function nextQuestion() {
+
+current++;
+
+if (current < quiz.length) {
+loadQuestion();
+} else {
+showResult();
+}
+
+}
+
+function showResult() {
+
+let answerHTML = "<h2>Quiz Completed 🎉</h2>";
+answerHTML += "<p>Your Score: " + score + " / " + quiz.length + "</p>";
+
+answerHTML += "<div class='answer-list'><h3>Correct Answers:</h3><ol>";
+
+quiz.forEach(q => {
+answerHTML += "<li>" + q.q + "<br><b>Answer: " + q.options[q.answer] + "</b></li><br>";
+});
+
+answerHTML += "</ol></div>";
+
+answerHTML += "<button onclick='location.href=\"index.html\"'>Back to Home</button>";
+
+document.getElementById("quizBox").innerHTML = answerHTML;
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>

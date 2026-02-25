@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Planner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header><h1>Study Planner 📅</h1></header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="ask.html">Ask AI</a>
+<a href="planner.html">Planner</a>
+<a href="notes.html">Notes</a>
+<a href="laws.html">Laws</a>
+<a href="interview.html">Interview</a>
+</nav>
+
+<div class="card">
+
+<input type="text" id="taskInput" placeholder="Enter task">
+<button onclick="addTask()">Add</button>
+
+<ul id="taskList"></ul>
+
+</div>
+
+<script>
+
+let tasks=JSON.parse(localStorage.getItem("tasks"))||[];
+
+function render(){
+let list=document.getElementById("taskList");
+list.innerHTML="";
+tasks.forEach(t=>{
+list.innerHTML+=`<li>${t}</li>`;
+});
+}
+
+function addTask(){
+let t=document.getElementById("taskInput").value;
+tasks.push(t);
+localStorage.setItem("tasks",JSON.stringify(tasks));
+render();
+}
+
+render();
+
+</script>
+
+</body>
+</html>
